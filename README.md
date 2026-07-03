@@ -2,6 +2,8 @@
 
 Welcome to **Unlock'D**, the 24-hour progressive build-a-thon! This repository contains your initial starter code. This guide will walk you through the entire event flow, how to set up your environment, and how to submit your work for judging.
 
+This is a test
+
 ---
 
 ## 🎯 The Challenge: A Personal Finance Application
