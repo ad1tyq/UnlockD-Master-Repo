@@ -119,3 +119,15 @@ You **must** fill out the provided PR template when submitting (Team Name, Featu
 > **Brutally Honest Reminder:** If your submission does not follow these technical guidelines, it will fail the automated "gate check," and your team will not unlock the next task. If you experience technical setup issues, reach out to the organizers on Discord immediately!
 
 Good luck, and Happy Building!
+## Feature 1 — Transactions
+
+Implemented:
+
+- Atomic transaction processing
+- Duplicate request prevention
+- Overdraft protection
+- Transaction lifecycle tracking
+- Persistent audit trail
+- Dynamic balance updates
+- CSV export
+- Local storage persistence
