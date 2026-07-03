@@ -8,13 +8,10 @@
 import { useState } from "react";
 import Transactions from "./components/transactions/Transactions";
 import Budgets from "./components/Budgets/Budgets";
+import Splits from "./components/Splits/Splits";
 
-type Tab = "transactions" | "budgets";
+type Tab = "transactions" | "budgets" | "splits";
 
-/**
- * Example shell only — shows how to mount both features side by side with a
- * tab switch. Merge this into your real App.tsx however fits your routing.
- */
 export default function App() {
   const [tab, setTab] = useState<Tab>("transactions");
 
@@ -32,7 +29,7 @@ export default function App() {
           borderBottom: "1px solid #2a3a5c",
         }}
       >
-        {(["transactions", "budgets"] as Tab[]).map((t) => (
+        {(["transactions", "budgets", "splits"] as Tab[]).map((t) => (
           <button
             key={t}
             onClick={() => setTab(t)}
@@ -54,7 +51,9 @@ export default function App() {
         ))}
       </nav>
 
-      {tab === "transactions" ? <Transactions /> : <Budgets />}
+      {tab === "transactions" && <Transactions />}
+      {tab === "budgets" && <Budgets />}
+      {tab === "splits" && <Splits />}
     </div>
   );
 }
