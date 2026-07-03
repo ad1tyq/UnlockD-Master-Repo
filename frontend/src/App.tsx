@@ -9,8 +9,9 @@ import { useState } from "react";
 import Transactions from "./components/transactions/Transactions";
 import Budgets from "./components/Budgets/Budgets";
 import Splits from "./components/Splits/Splits";
+import TxManagement from "./components/TxManagement/TxManagement";
 
-type Tab = "transactions" | "budgets" | "splits";
+type Tab = "transactions" | "budgets" | "splits" | "TRANSACTION MANAGEMENT";
 
 export default function App() {
   const [tab, setTab] = useState<Tab>("transactions");
@@ -29,7 +30,7 @@ export default function App() {
           borderBottom: "1px solid #2a3a5c",
         }}
       >
-        {(["transactions", "budgets", "splits"] as Tab[]).map((t) => (
+        {(["transactions", "budgets", "splits","TRANSACTION MANAGEMENT"] as Tab[]).map((t) => (
           <button
             key={t}
             onClick={() => setTab(t)}
@@ -54,6 +55,7 @@ export default function App() {
       {tab === "transactions" && <Transactions />}
       {tab === "budgets" && <Budgets />}
       {tab === "splits" && <Splits />}
+      {tab === "TRANSACTION MANAGEMENT" && <TxManagement />}
     </div>
   );
 }

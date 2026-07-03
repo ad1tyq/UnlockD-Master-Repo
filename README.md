@@ -129,5 +129,45 @@ Implemented:
 - Transaction lifecycle tracking
 - Persistent audit trail
 - Dynamic balance updates
-- CSV export
 - Local storage persistence
+## Feature 2 — Smart Budgeting 
+- `types/budget.ts`, `lib/budgetEngine.ts`, `hooks/useBudgets.ts`,
+  `components/Budgets/Budgets.tsx` + `.css`
+- Category budgets with real-time utilization meters, 80%/100% threshold
+  notices, and automatic monthly reset (checked on mount, every 60s, and on
+  tab refocus) plus a "Simulate next month" demo control. Persisted under
+  `budgets:v1`.
+- **Not modified** while building Feature 3 — confirmed byte-identical.
+
+## Feature 3 — Bill Splitting 
+- `types/split.ts` — groups, members, shared expenses, settlement records.
+- `lib/splitEngine.ts` — pure functions:
+  - `computeEqualShares` — divides a total across participants in integer
+    minor units with no rounding drift (leftover pennies go to the first N
+    participants so shares always sum exactly to the total).
+  - `validateCustomShares` — confirms a custom split's entries are
+    non-negative and sum exactly to the expense total before it's accepted.
+  - `computeBalances` — nets each member's paid vs. owed across every
+    expense in a group, then folds in any settlements already marked paid.
+  - `simplifyDebts` — the settlement optimizer: greedily matches the
+    largest creditor against the largest debtor and settles the smaller
+    amount, repeating until everyone nets to zero. This collapses an
+    N-person web of debts into a near-minimal set of point-to-point
+    payments instead of one per original expense.
+- `hooks/useSplitGroups.ts` — stateful hook:
+  - Multiple groups, each with its own members and expense history.
+  - `addExpense` supports **equal** splits (auto-computed) and **custom**
+    splits (caller-supplied, validated to sum to the total).
+  - `generateSettlementPlan` recomputes the optimized plan for a group:
+    clears out old *pending* suggestions (they're regenerable), keeps every
+    *paid* settlement as permanent history, and proposes a fresh
+    minimum-transaction list for whatever's still outstanding.
+  - `markSettlementPaid` flips a proposed transaction to **paid** — it
+    then permanently reduces both members' balances so it's correctly
+    excluded from the next generated plan.
+  - Persisted to `localStorage` under `splitgroups:v1`.
+- `components/Splits/Splits.tsx` + `.css` — group switcher, member chips,
+  an add-expense form with an equal/custom split toggle and per-person
+  amount inputs, a live balances panel (who's owed / who owes), and the
+  settlement plan with per-transaction "Mark paid" actions. Same
+  letterhead, panel, and card language as the other two screens.
