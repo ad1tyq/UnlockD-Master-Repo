@@ -98,13 +98,33 @@ export function useLedger() {
       // below is still a single, uninterrupted, synchronous step.
       await new Promise((resolve) => setTimeout(resolve, SETTLEMENT_DELAY_MS));
 
-      const reason = validateTransfer(req, accountsRef.current, transactionsRef.current);
-      if (reason) {
-        const failed: Transaction = { ...base, status: "failed", failureReason: reason };
-        transactionsRef.current = transactionsRef.current.map((t) => (t.id === txId ? failed : t));
-        setTransactions((prev) => prev.map((t) => (t.id === txId ? failed : t)));
-        return failed;
-      }
+     const historyWithoutCurrent = transactionsRef.current.filter(
+  (t) => t.id !== txId
+);
+
+const reason = validateTransfer(
+  req,
+  accountsRef.current,
+  historyWithoutCurrent
+);
+
+if (reason) {
+  const failed: Transaction = {
+    ...base,
+    status: "failed",
+    failureReason: reason,
+  };
+
+  transactionsRef.current = transactionsRef.current.map((t) =>
+    t.id === txId ? failed : t
+  );
+
+  setTransactions((prev) =>
+    prev.map((t) => (t.id === txId ? failed : t))
+  );
+
+  return failed;
+}
 
       const nextAccounts = applyTransfer(req, accountsRef.current);
       accountsRef.current = nextAccounts;

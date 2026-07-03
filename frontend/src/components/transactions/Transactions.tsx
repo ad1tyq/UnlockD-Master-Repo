@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import type { Account, Transaction, TransactionStatus } from "../../types/ledger";
 import { FAILURE_COPY, formatMinor, makeId } from "../../lib/ledgerEngine";
 import { useLedger } from "../../hooks/useLedger";
-import "/Transactions.css";
+import "./Transactions.css";
 
 const ACCENTS = ["#c6a15b", "#3fa383", "#5c8fc1", "#b06fb0", "#c1573d"];
 
@@ -192,4 +192,99 @@ export default function Transactions() {
 
           <section className="panel">
             <h2 className="panel__title">New transfer</h2>
-            <p className="panel__subtitle">Processed atomically &mdash; both legs post
+            <p className="panel__subtitle">Processed atomically &mdash; both legs post together, or not at all.</p>
+            <form className="transfer-form" onSubmit={handleSubmit}>
+              <div className="transfer-form__row">
+                <label className="field">
+                  <span className="field__label">From</span>
+                  <select value={fromId} onChange={(e) => setFromId(e.target.value)}>
+                    {accounts.map((a) => (
+                      <option key={a.id} value={a.id}>{a.name}</option>
+                    ))}
+                  </select>
+                </label>
+                <label className="field">
+                  <span className="field__label">To</span>
+                  <select value={toId} onChange={(e) => setToId(e.target.value)}>
+                    {accounts.map((a) => (
+                      <option key={a.id} value={a.id}>{a.name}</option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+
+              <div className="transfer-form__swap">
+                <button type="button" onClick={swapAccounts} title="Swap accounts" aria-label="Swap source and destination">
+                  &#8646;
+                </button>
+              </div>
+
+              <div className="transfer-form__row">
+                <label className="field field--amount">
+                  <span className="field__label">Amount</span>
+                  <span className="field__currency-prefix">{fromAccount?.currency === "USD" ? "$" : ""}</span>
+                  <input
+                    type="number"
+                    inputMode="decimal"
+                    min="0"
+                    step="0.01"
+                    placeholder="0.00"
+                    value={amount}
+                    onChange={(e) => setAmount(e.target.value)}
+                  />
+                </label>
+                <label className="field">
+                  <span className="field__label">Note (optional)</span>
+                  <input
+                    type="text"
+                    maxLength={60}
+                    placeholder="Rent, invoice #, etc."
+                    value={note}
+                    onChange={(e) => setNote(e.target.value)}
+                  />
+                </label>
+              </div>
+
+              <div className={`transfer-form__hint ${overOverdraft || sameAccount ? "is-warning" : ""}`}>
+                {sameAccount
+                  ? "Choose two different accounts."
+                  : overOverdraft && fromAccount
+                  ? `Only ${formatMinor(fromAccount.balanceMinor, fromAccount.currency)} available in ${fromAccount.name}.`
+                  : fromAccount
+                  ? `${formatMinor(fromAccount.balanceMinor, fromAccount.currency)} available in ${fromAccount.name}.`
+                  : ""}
+              </div>
+
+              <button
+                type="submit"
+                className="transfer-form__submit"
+                disabled={isSubmitting || sameAccount || !amount || overOverdraft}
+              >
+                {isSubmitting && <span className="spinner" aria-hidden="true" />}
+                {isSubmitting ? "Clearing transfer\u2026" : "Authorize transfer"}
+              </button>
+
+              {banner?.kind === "error" && <div className="transfer-form__error">&#9888; {banner.text}</div>}
+              {banner?.kind === "success" && <div className="transfer-form__success">&#10003; {banner.text}</div>}
+            </form>
+          </section>
+        </div>
+
+        <section className="panel ledger__col">
+          <h2 className="panel__title">Ledger</h2>
+          <p className="panel__subtitle">
+  Processed atomically — both legs post together, or not at all.
+</p>
+          <ul className="tape">
+            {transactions.length === 0 && (
+              <li className="tape__empty">No entries yet. Authorize a transfer to open the ledger.</li>
+            )}
+            {transactions.map((txn) => (
+              <LedgerEntry key={txn.id} txn={txn} accounts={accountsById} />
+            ))}
+          </ul>
+        </section>
+      </div>
+    </div>
+  );
+}
