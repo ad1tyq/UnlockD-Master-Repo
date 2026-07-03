@@ -182,3 +182,41 @@
     border-right-color: var(--border);
   }
 }
+
+.container {
+  max-width: 1100px;
+  margin: 32px auto;
+  padding: 24px;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color: #0f172a;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+.header h1 { margin: 0; font-size: 24px }
+.subtitle { color: #475569; margin: 0 }
+
+.main { display: grid; grid-template-columns: 1fr 360px; gap: 20px }
+.panel { background: #ffffff; border: 1px solid #e6eef8; padding: 16px; border-radius: 8px }
+.accounts ul, .txs ul { list-style: none; padding: 0; margin: 0 }
+.accounts li, .txs li { display:flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed #eef4fb }
+.acct-left .muted, .muted { color: #64748b; font-size: 13px }
+.balance { font-weight: 700 }
+
+.transfer form { display:flex; flex-direction: column; gap: 8px }
+.transfer label { font-size: 13px; color: #334155 }
+.transfer select, .transfer input { padding: 8px 10px; border-radius: 6px; border: 1px solid #cfe0f4 }
+.primary { background: #0b74ff; color: white; border: none; padding: 10px 12px; border-radius: 6px; cursor: pointer }
+.primary:disabled { opacity: 0.6; cursor: not-allowed }
+
+.message { margin-top: 10px; padding: 10px; background: #f1f8ff; border: 1px solid #d6eaff; border-radius: 6px }
+
+.footer { margin-top: 20px; color: #94a3b8; font-size: 13px }
+
+@media (max-width: 900px) {
+  .main { grid-template-columns: 1fr; }
+}

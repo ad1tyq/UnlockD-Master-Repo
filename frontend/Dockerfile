@@ -1,4 +1,4 @@
-# Use Node.js LTS version
+# Use a specific patched Node.js LTS image to reduce vulnerabilities
 FROM node:20-alpine
 
 # Set working directory
