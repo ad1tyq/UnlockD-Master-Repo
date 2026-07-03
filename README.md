@@ -171,3 +171,39 @@ Implemented:
   amount inputs, a live balances panel (who's owed / who owes), and the
   settlement plan with per-transaction "Mark paid" actions. Same
   letterhead, panel, and card language as the other two screens.
+
+## Feature 4 — Transaction Management Tab
+
+- `types/txmgmt.ts` — contains types for managed transactions, accounts, categories, and filter states.
+- `lib/txmgmtEngine.ts` — helper functions for:
+  - `applyFilters` — filters transactions dynamically by search keywords, category, account, date range, and amount range.
+  - `toCSV` / `downloadCSV` — generates and initiates download of transaction statements as CSV files.
+  - `parseMajorToMinor` — utility for converting user input amounts to integer minor units (cents).
+- `hooks/useTxManagement.ts` — manages stateful transactions:
+  - Multi-account setup (Checking, Savings, Credit Card).
+  - CRUD operations: `addTransaction`, `updateTransaction`, `deleteTransaction` with auto-timestamps.
+  - `recategorize` and `resetAll` controls.
+  - Persisted under `txmgmt:v1`.
+- `components/TxManagement/TxManagement.tsx` + `.css` — tab implementation containing:
+  - Add-transaction forms with signed inputs (positive for income, negative for expense).
+  - Advanced filter sidebar supporting combined search queries and range inputs.
+  - Interactive grid list supporting inline editing, categorization select dropdowns, and individual item deletion.
+  - Bulk actions such as exporting filtered lists to CSV statements.
+
+## Feature 5 — Transaction Import & Analytics
+
+- `lib/statementParser.ts` — parse module containing:
+  - `parseCSV` — standard CSV text reader mapping fields like Date, Merchant, and Amount to standard models.
+  - `parsePDFText` — line-by-line regex engine extracting dates and dollar amounts from PDF statements.
+- `hooks/useAnalytics.ts` — analytical processing:
+  - Auto-categorizes merchants on import using regular keyword checks (e.g. Netflix &rarr; `entertainment`, Uber &rarr; `transport`).
+  - Detects recurring items (Weekly, Monthly, Bi-weekly) by grouping matching merchants, identifying consistent intervals (+/- 3 days), and verifying amount ranges.
+  - Computes KPI indicators: Total Income, Total Expenses, Net Savings, and Savings Rate.
+  - Maps category groupings and cumulative day-by-day trends for visualization.
+- `components/Analytics/Analytics.tsx` + `.css` — tab rendering:
+  - **Drag-and-Drop Zone**: Upload zone integrating a dynamic, browser-side PDF.js worker load to extract raw statement text.
+  - **Preview Panel**: Interactive draft grid allowing users to select rows, correct parsed details, modify categories, and import into their main Ledger.
+  - **Spending by Category (Donut Chart)**: Zero-dependency SVG Donut chart displaying proportion percentages with hover tooltips.
+  - **Cumulative Spending Trend (Area Chart)**: SVG line/area chart drawing cumulative expense projections with interactive hover crosshairs.
+  - **Subscription List**: Displays identified recurring expenses showing average costs and estimated upcoming payments.
+
