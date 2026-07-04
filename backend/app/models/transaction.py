@@ -7,12 +7,12 @@ class Transaction(Base):
 
     id = Column(String, primary_key=True)
 
-    from_account = Column(String)
-    to_account = Column(String)
+    from_account = Column(String,nullable=False)
+    to_account = Column(String,nullable=False)
 
-    amount = Column(Float)
+    amount = Column(Float,nullable=False)
 
-    status = Column(String)
+    status = Column(String,default="completed")
 
     created_at = Column(
         DateTime,

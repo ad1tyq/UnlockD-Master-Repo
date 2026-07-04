@@ -318,7 +318,7 @@ export default function Analytics() {
         <div className="analytics__mark">
           <div className="analytics__mark-glyph">A</div>
           <div>
-            <h1 className="analytics__wordmark">UnlockD Analytics</h1>
+            <h1 className="analytics__wordmark">Ledger & Co.</h1>
             <p className="analytics__tagline">Statement Import & Visualizations</p>
           </div>
         </div>

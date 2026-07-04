@@ -11,8 +11,9 @@ import Budgets from "./components/Budgets/Budgets";
 import Splits from "./components/Splits/Splits";
 import TxManagement from "./components/TxManagement/TxManagement";
 import Analytics from "./components/Analytics/Analytics";
+import Goals from "./components/Goals/Goals";
 
-type Tab = "transactions" | "budgets" | "splits" | "TRANSACTION MANAGEMENT" | "analytics";
+type Tab = "transactions" | "budgets" | "splits" | "TRANSACTION MANAGEMENT" | "analytics" | "goals";
 
 export default function App() {
   const [tab, setTab] = useState<Tab>("transactions");
@@ -31,7 +32,7 @@ export default function App() {
           borderBottom: "1px solid #2a3a5c",
         }}
       >
-        {(["transactions", "budgets", "splits","TRANSACTION MANAGEMENT", "analytics"] as Tab[]).map((t) => (
+        {(["transactions", "budgets", "splits","TRANSACTION MANAGEMENT", "analytics" , "goals"] as Tab[]).map((t) => (
           <button
             key={t}
             onClick={() => setTab(t)}
@@ -58,6 +59,7 @@ export default function App() {
       {tab === "splits" && <Splits />}
       {tab === "TRANSACTION MANAGEMENT" && <TxManagement />}
       {tab === "analytics" && <Analytics />}
+      {tab === "goals" && <Goals />}
     </div>
   );
 }

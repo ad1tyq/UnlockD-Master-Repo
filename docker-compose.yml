@@ -3,24 +3,37 @@ services:
     image: postgres:16
     container_name: unlockd_postgres
     restart: always
+
     environment:
       POSTGRES_DB: unlockd
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
+
     ports:
-      - "5432:5432"
+      - "2203:5432"
+
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d unlockd"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
   backend:
     build: ./backend
+
     depends_on:
-      - postgres
+      postgres:
+        condition: service_healthy
+
     ports:
       - "8000:8000"
 
   frontend:
     build: ./frontend
+
     ports:
       - "5173:5173"
 

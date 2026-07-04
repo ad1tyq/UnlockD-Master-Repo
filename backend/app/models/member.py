@@ -7,8 +7,8 @@ class Member(Base):
 
     id = Column(String, primary_key=True)
 
-    group_id = Column(String)
+    group_id = Column(String,nullable=False)
 
-    name = Column(String)
+    name = Column(String,nullable=False)
 
-    accent_index = Column(Integer)
+    accent_index = Column(Integer,default=0)
