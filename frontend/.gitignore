@@ -7,12 +7,21 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+
+# Local config
 *.local
 
-# Editor directories and files
+# Python
+__pycache__/
+*.pyc
+
+# Editors
 .vscode/*
 !.vscode/extensions.json
 .idea
